@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iman Fahmi | Developer Portfolio</title>
+  <meta name="description" content="Iman Fahmi's web development and automation projects, with interactive eBook delivery, book preview and recommendation demos.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <!-- Pautan #work membawa pembaca ke bahagian yang ada id="work". -->
+  <header class="wrap">
+    <a class="logo" href="#top" aria-label="Iman Fahmi home">IF<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button" href="https://github.com/manfahmi22">GitHub ↗</a>
+  </header>
+
+  <main class="wrap">
+    <!-- Pengenalan -->
+    <section class="hero">
+      <div>
+        <p class="label"><i></i> Based in Selangor, Malaysia</p>
+        <h1>Iman <span>Fahmi</span></h1>
+        <h2>Web developer &amp; CS student</h2>
+        <p class="intro">I build web interfaces and automate everyday tasks. At a Malaysian bookstore, that meant making books easier to browse and eBooks easier to deliver.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Try my projects ↓</a>
+          <a class="button" href="#about">About me</a>
+        </div>
+      </div>
+
+      <!-- Saiz gambar ditetapkan supaya susun atur tidak melompat semasa loading. -->
+      <div class="art">
+        <div class="sky">
+          <img id="skyline" src="assets/sunset.png" width="240" height="200"
+             alt="Pixel art of the Kuala Lumpur skyline rising from an open book">
+          <span class="spark" aria-hidden="true">✦</span>
+        </div>
+        <button id="scene" hidden>☾ Switch to night</button>
+      </div>
+    </section>
+
+    <!-- Tiga demo berasingan. Logik interaksi ada dalam script.js. -->
+    <section id="work" class="section">
+      <h2>Interactive projects<span>.</span></h2>
+      <div class="cards">
+        <article>
+          <p class="label">Google Apps Script · Google Drive</p>
+          <h3>Automated eBook delivery</h3>
+          <p>I built a payment check that blocks duplicate deliveries. Select a paid order and simulate sending it twice.</p>
+          <div class="demo">
+            <label for="order">Sample order</label>
+            <select id="order">
+              <option value="unpaid">Awaiting payment</option>
+              <option value="paid">Paid · First delivery</option>
+              <option value="sent">Paid · Already delivered</option>
+            </select>
+            <output id="result" for="order" aria-live="polite">On hold — waiting for payment.</output>
+            <button class="button" id="send" disabled>Simulate delivery</button>
+            <small>No email is sent.</small>
+          </div>
+          <details>
+            <summary>How I built it</summary>
+            <p>A scheduled Google Apps Script checks payment, matches the book’s SKU to a file in Google Drive and checks the delivery log. A repeat scan skips orders already marked as sent.</p>
+          </details>
+        </article>
+
+        <article>
+          <p class="label">Liquid · CSS · JavaScript</p>
+          <h3>Bookstore quick view</h3>
+          <p>I built a preview so readers can check a synopsis and price without losing their place in the catalogue.</p>
+          <div class="demo product">
+            <div class="book" aria-hidden="true">Quiet<br>Orbit</div>
+            <div>
+              <strong>Quiet Orbit</strong>
+              <p>Paperback · RM 32.00</p>
+              <button class="button" id="preview">Quick view ↗</button>
+            </div>
+          </div>
+          <details>
+            <summary>How I built it</summary>
+            <p>Book covers and titles vary in size. I used CSS to give each cover a consistent space and align the buttons. In this demo, a native HTML dialog handles keyboard focus and closes with Esc.</p>
+          </details>
+        </article>
+
+        <article id="finder">
+          <p class="label">JavaScript · Rule-based recommendations</p>
+          <h3>Find your next read</h3>
+          <p>Pick a genre, set your budget and choose a mood. Your recommendation updates instantly.</p>
+          <div class="demo">
+            <div class="choices">
+              <label>Genre
+                <select id="genre">
+                  <option>Science fiction</option><option>Mystery</option><option>Fantasy</option>
+                </select>
+              </label>
+              <label>Budget (RM)
+                <input id="budget" type="number" min="0" step="0.01" value="35" required>
+              </label>
+              <label>Mood
+                <select id="mood">
+                  <option>Mysterious</option><option>Cosy</option><option>Adventurous</option>
+                </select>
+              </label>
+            </div>
+            <output id="pick" for="genre budget mood" aria-live="polite" aria-atomic="true"></output>
+            <small>All nine titles and prices are fictional.</small>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <p>I filter by genre and budget, then look for the chosen mood. If that book costs too much, I suggest the cheapest title in the genre and explain the trade-off.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dialog boleh ditutup dengan butang atau kekunci Esc. -->
+    <dialog aria-labelledby="book-title">
+      <div class="book" aria-hidden="true">Quiet<br>Orbit</div>
+      <h3 id="book-title">Quiet Orbit</h3>
+      <p>Paperback · RM 32.00</p>
+      <p>A radio operator on a remote island picks up a message from a satellite that went silent thirty years ago.</p>
+      <p><small>Fictional title for this portfolio demo.</small></p>
+      <form method="dialog">
+        <button class="button primary">Close preview</button>
+      </form>
+    </dialog>
+
+    <section id="about" class="section">
+      <div>
+        <h2>About me<span>.</span></h2>
+        <p>I'm Iman, a computer science student in Selangor. I like finding the small details that make a tool easier to use, like keeping a preview button in the same place even when a book title takes three lines.</p>
+        <p>I work with HTML, CSS, JavaScript, Liquid and Google Apps Script.</p>
+        <button class="button" id="print" hidden>Print profile / Save PDF</button>
+      </div>
+
+      <!-- Susunan perjalanan belajar. Tiada tarikh rekaan. -->
+      <ol class="timeline" aria-label="Education and experience">
+        <li>
+          <strong>Diploma in Computer Science</strong>
+          UiTM · In progress
+        </li>
+        <li>
+          <strong>IT internship</strong>
+          Tomodachi Sdn Bhd · Web development and automation
+        </li>
+        <li>
+          <strong>Artificial intelligence</strong>
+          Next goal · Pursue a degree in AI
+        </li>
+      </ol>
+    </section>
+
+    <footer id="contact" class="section">
+      <h2>Find me on GitHub<span>.</span></h2>
+      <a class="button" href="https://github.com/manfahmi22">github.com/manfahmi22 ↗</a>
+      <a class="back" href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+</body>
+</html>

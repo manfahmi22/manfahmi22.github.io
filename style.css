@@ -1,0 +1,548 @@
+/* 1. Tema — tukar warna di sini dahulu. */
+:root {
+  color-scheme: dark;
+  --bg: #090e21;
+  --card: #0d172c;
+  --line: #23324d;
+  --accent: #ffbc89;
+  --soft: #afbed7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 78% 18%, #232456, transparent 34%), var(--bg);
+  color: #f3f7ff;
+  font: 17px/1.6 "Segoe UI", Arial, sans-serif;
+}
+
+.wrap {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+
+h3 {
+  font-size: 26px;
+  margin: 16px 0;
+}
+
+p, small {
+  color: var(--soft);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+span, nav a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* 2. Navigasi dan butang */
+header, nav, .actions, footer, .product {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+header, footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+header {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -.07em;
+}
+
+nav {
+  gap: 36px;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.button {
+  display: inline-block;
+  cursor: pointer;
+  font: 600 15px/1.4 "Segoe UI", Arial, sans-serif;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: 1px solid #405374;
+  background: #101c32;
+  transition: transform .2s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.primary {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 4px #bb6666;
+}
+
+/* Warna untuk mod malam. */
+body.night {
+  --accent: #89e8ff;
+  background: radial-gradient(ellipse at 78% 18%, #102c54, transparent 34%), var(--bg);
+}
+
+.night .primary {
+  box-shadow: 0 4px #387bab;
+}
+
+/* 3. Pengenalan — dua lajur pada desktop */
+.hero {
+  display: grid;
+  grid-template-columns: 51% 49%;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.label {
+  font: 600 12px/1.6 Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+}
+
+i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #65edd7;
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 12px #65edd7;
+}
+
+h1 {
+  font-size: clamp(49px, 7.5vw, 96px);
+  letter-spacing: -.075em;
+  margin: 16px 0;
+}
+
+h1 span {
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: -.065em;
+}
+
+.hero h2 {
+  font-size: clamp(21px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.intro {
+  max-width: 475px;
+  margin: 22px 0 32px;
+}
+
+/* 4. Gambar kecil dibesarkan tanpa mengaburkan piksel. */
+.art {
+  text-align: center;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+#scene {
+  cursor: pointer;
+  color: var(--soft);
+  font: 14px Consolas, monospace;
+  padding: 12px 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+
+#scene:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+/* 5. Projek dan demo */
+.section {
+  border-top: 1px solid var(--line);
+  padding: 54px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+article, dialog {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(20px, 3vw, 34px);
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+article > p {
+  margin-bottom: 20px;
+}
+
+article .label {
+  margin: 0;
+}
+
+.demo {
+  margin-top: auto;
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 14px;
+  font-size: 15px;
+  min-height: 210px;
+}
+
+select, .choices input {
+  display: block;
+  margin: 8px 0 14px;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #435679;
+  border-radius: 8px;
+  background: var(--card);
+}
+
+output {
+  display: block;
+  color: #77ead9;
+}
+
+.product {
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.product p {
+  margin: 6px 0 14px;
+}
+
+.book {
+  width: 100px;
+  aspect-ratio: 2/3;
+  padding: 12px;
+  border-radius: 3px 8px 8px 3px;
+  background: radial-gradient(circle at 70% 80%, #0a164c 26%, #b3faff 27%, #397af3 30%, #713fca 75%);
+  font: bold 23px/1 Georgia, serif;
+  box-shadow: inset 5px 0 #0003;
+}
+
+dialog {
+  width: min(420px, 90%);
+  color: white;
+}
+
+dialog::backdrop {
+  background: #020616cc;
+}
+
+dialog p {
+  margin-bottom: 16px;
+}
+
+#about p {
+  max-width: 70ch;
+  margin-top: 20px;
+}
+
+/* 6. Laluan belajar dan kawalan demo */
+#about {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(30px, 7vw, 100px);
+  align-items: center;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0 8px;
+  color: var(--soft);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 26px 26px;
+  border-left: 2px solid #455477;
+}
+
+.timeline li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -7px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+
+.timeline strong {
+  display: block;
+  color: white;
+  font-size: 19px;
+}
+
+#print {
+  margin-top: 24px;
+}
+
+[hidden] {
+  display: none;
+}
+
+details {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+summary, .back {
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+details p {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+#send {
+  margin: 12px 8px 0 0;
+  padding: 9px 12px;
+}
+
+#send:disabled {
+  color: var(--soft);
+  background: transparent;
+  cursor: not-allowed;
+  transform: none;
+  border-color: var(--line);
+}
+
+output[data-status="unpaid"] {
+  color: #ffca85;
+}
+
+output[data-status="sent"] {
+  color: #adbaff;
+}
+
+/* 7. Animasi sekali sahaja, untuk pengguna yang membenarkan gerakan. */
+.sky {
+  position: relative;
+  overflow: hidden;
+}
+
+.spark, .sky::after {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spark {
+  top: 12%;
+  left: 63%;
+  color: #fff9cb;
+  font-size: 26px;
+}
+
+.sky::after {
+  content: "";
+  top: 10%;
+  left: 75%;
+  width: 15%;
+  height: 3px;
+  background: linear-gradient(to right, white, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spark {
+    animation: blink 1.3s 2;
+  }
+
+  .night .sky::after {
+    animation: meteor 1s ease-out;
+  }
+}
+
+@keyframes blink {
+  50% { opacity: 1; }
+}
+
+@keyframes meteor {
+  from { transform: rotate(-30deg); }
+  30% { opacity: 1; }
+  to { transform: translate(-220%, 95px) rotate(-30deg); }
+}
+
+/* 8. Telefon — tukar dua lajur kepada satu */
+@media (max-width: 760px) {
+  .hero, .cards, #about {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 38px 0 32px;
+    gap: 24px;
+  }
+
+  .art {
+    width: min(100%, 370px);
+    margin: auto;
+  }
+
+  nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .button {
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  header {
+    gap: 8px;
+  }
+
+  .intro {
+    margin: 16px 0 22px;
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+
+  .product {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+}
+@media (max-width: 400px) {
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+}
+/* Hormati tetapan pengguna yang sensitif kepada pergerakan. */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+
+}
+
+/* 9. Cetakan ringkas. Gunakan dialog cetak untuk simpan sebagai PDF. */
+@media print {
+  @page { margin: 16mm; }
+
+  body, body.night, article, footer .button {
+    background: white;
+    color: black;
+    font: 11pt/1.4 Arial, sans-serif;
+  }
+
+  header, .art, .actions, .demo, details, #print, .back, dialog, i {
+    display: none;
+  }
+
+  .wrap { width: 100%; }
+  .hero, #about, footer { display: block; }
+  .hero, .section, article, footer .button { padding: 10px 0; }
+  .cards, .timeline, .intro, #about p, h1, h3 { margin: 10px 0; }
+  .timeline li { padding-bottom: 10px; }
+  article, footer .button { border: none; }
+  h1 { font-size: 32pt; }
+  h2, .hero h2 { font-size: 18pt; }
+  h3 { font-size: 14pt; }
+  p, span, .label, .timeline, .timeline strong { color: black; }
+  .timeline strong { font-size: 11pt; }
+  .intro { max-width: none; }
+  article > p { margin-bottom: 0; }
+  .section, article { break-inside: avoid; }
+}
+
+#finder { grid-column: 1 / -1; }
+.choices {
+  display: grid;
+  gap: 0 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+.choices label { min-width: 0; }
+.choices input { color: inherit; min-width: 0; }
+.choices select, .choices input { height: 46px; }
+#pick {
+  margin: 8px 0 14px;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+  white-space: pre-line;
+}
+#pick::first-line { font-size: 1.15em; font-weight: bold; color: white; }
