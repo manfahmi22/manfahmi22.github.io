@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110d20">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23100d1e'/%3E%3Cpath d='M3 7h7v2h4v2h4V9h4V7h7v16h-8v2H11v-2H3z' fill='%23ff7839'/%3E%3C/svg%3E">
+  <title>Iman Fahmi — Web developer &amp; CS student</title>
+  <meta name="description" content="Iman Fahmi's portfolio in Selangor, Malaysia. Explore a Malaysian bookstore redesign, eBook delivery automation and interactive JavaScript demos.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top" tabindex="-1">
+  <script>document.body.classList.add('enhanced')</script>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="wrap">
+    <a class="brand" href="#top">
+      <svg width="34" height="32" viewBox="0 0 34 30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M17 26V8h-3V6h-4V4H4v18h6v1h4v3h6v-3h4v-1h6V4h-6v2h-4v2h-3M1 8v17h9v2h4v1h6v-1h4v-2h9V8"/>
+      </svg>Iman Fahmi
+    </a>
+    <button hidden id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">☰</button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a href="https://github.com/manfahmi22">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <!-- Mobile dahulu. Pada desktop, CSS meletakkan bandar di sebelah kanan. -->
+    <section class="hero" aria-labelledby="name">
+      <div class="intro wrap">
+        <p class="location">Selangor, MY <span class="divider">/</span> <time id="klTime">UTC+8</time></p>
+        <h1 id="name">Iman <span class="surname">Fahmi</span><span>.</span></h1>
+        <p class="role">Web developer &amp; CS student</p>
+        <p class="bio">I build online bookstores and automate what happens after checkout.</p>
+        <div class="actions"><a class="button primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a><a href="#contact">Get in touch ↗</a></div>
+      </div>
+      <div class="sky">
+        <div class="viewKL">
+          <img id="skyline" data-sunset="assets/kl.webp" data-night="assets/moon.webp" alt="Pixel art of Kuala Lumpur reflected in the lake" width="1248" height="832" fetchpriority="high">
+          <script>
+            (() => {
+              const city = document.getElementById('skyline');
+              let night = false;
+              try { night = localStorage.getItem('iman-theme') === 'night' } catch {}
+              document.body.classList.toggle('night',night);
+              city.src = night ? city.dataset.night : city.dataset.sunset;
+            })();
+          </script>
+          <noscript><img class="still" src="assets/kl.webp" alt="Kuala Lumpur at sunset" width="1248" height="832"></noscript>
+          <div class="atmosphere" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <span class="meteor"></span>
+            <div id="ripples"></div>
+          </div>
+        </div>
+        <div class="cityControls">
+          <button id="motion" hidden aria-pressed="false" title="Pause animation" aria-label="Pause animation">Ⅱ</button>
+          <button id="scene" hidden aria-label="Switch to night">☾ Night</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="work" tabindex="-1">
+      <div class="workHead">
+        <h2>Selected projects<span>.</span></h2>
+        <div class="layoutSwitch" role="group" aria-label="Project layout">
+          <button id="gridMode" aria-label="Gallery view" title="Gallery view" aria-pressed="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zm10 0h6v6h-6zM2 12h6v6H2zm10 0h6v6h-6z"/></svg>
+          </button>
+          <button id="listMode" aria-label="List view" title="List view" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h3v3H1zM7 3h12v3H7zM1 9h3v3H1zM7 9h12v3H7zM1 15h3v3H1zM7 15h12v3H7z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="projects" id="gallery">
+        <a class="piece storefront" href="#quick-demo">
+          <span class="artwork" aria-hidden="true">
+            <span class="screen">
+              <b>▥ &nbsp;Mobile Book Cafe</b>
+              <span class="banner">Discover<br>great books.</span>
+              <span class="shelf"><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+          </span>
+          <span class="caption"><span class="type">01 &nbsp; / &nbsp; Interactive store</span><strong>Mobile Book Cafe</strong><span class="move" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="piece express" href="#delivery-demo">
+          <span class="artwork"><img decoding="async" fetchpriority="low" src="assets/mail.webp" width="1000" height="500" alt=""></span>
+          <span class="caption"><span class="type">02 &nbsp; / &nbsp; Automation demo</span><strong>eBook delivery</strong><span class="move" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="piece checks" href="#rights-demo">
+          <span class="artwork" aria-hidden="true">
+            <span class="sheetArt"><b>LICENSE</b><i></i><i></i><i></i><i></i><i></i><span>✓</span></span>
+            <span class="laser"></span>
+          </span>
+          <span class="caption"><span class="type">03 &nbsp; / &nbsp; Document review</span><strong>License Checker</strong><span class="move" aria-hidden="true">↗</span></span>
+        </a>
+        <a class="piece pickBook" href="#finder">
+          <span class="artwork" aria-hidden="true"><span class="cover art1"></span><span class="cover art7"></span><span class="cover art0"></span></span>
+          <span class="caption"><span class="type">04 &nbsp; / &nbsp; Recommendations</span><strong>Book Finder</strong><span class="move" aria-hidden="true">↗</span></span>
+        </a>
+        <button class="piece libre" data-case="training" aria-haspopup="dialog">
+          <span class="artwork"><img decoding="async" fetchpriority="low" src="assets/libre.webp" width="740" height="493" alt=""></span>
+          <span class="caption"><span class="type">05 &nbsp; / &nbsp; Case study</span><strong>Booktopia Libre</strong><span class="move" aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <dialog id="study" aria-labelledby="studyTitle">
+      <form method="dialog"><button class="close" aria-label="Close case study">×</button></form>
+      <p class="label" id="context"></p>
+      <h2 id="studyTitle"></h2>
+      <div id="studyBody"></div>
+    </dialog>
+
+    <section class="wrap section" id="demos">
+      <div class="tour"><a href="#work">← All projects</a><a id="nextDemo" href="#delivery-demo">Next project →</a></div>
+      <h2 id="activeDemo" tabindex="-1">Try the demos</h2>
+      <p>These examples run in your browser with fictional books and orders. They never contact the store.</p>
+      <div class="cards">
+        <article id="quick-demo">
+          <div class="casebar">
+            <p class="label">Internship · Interactive storefront</p>
+            <button type="button" data-case="mbc" aria-haspopup="dialog">Read case study ↗</button>
+          </div>
+          <h3>How much would you save as a member?</h3>
+          <p>Pick two books from different publishers and switch membership in the cart. The prices, offers and stock here are fictional.</p>
+          <div class="store demo">
+            <div class="shopbar">
+              <strong><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M16 9Q10 4 2 5v19q8-1 14 4 6-5 14-4V5Q22 4 16 9v19"/></svg> Mobile Book Cafe</strong>
+              <label class="searchbox">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="shopSearch" type="search" aria-label="Search titles, authors or publishers" placeholder="Title, author or publisher" autocomplete="off">
+              </label>
+              <button id="openCart" class="green" aria-haspopup="dialog">Cart <span id="cartCount">0</span></button>
+            </div>
+            <div class="cafeHero">
+              <span>DEMO STORE</span>
+              <b>Discover<br>great books.</b>
+            </div>
+            <div class="shoptools">
+              <label>Browse
+                <select id="category">
+                  <option value="">All genres</option><option>Science fiction</option><option>Mystery</option><option>Fantasy</option>
+                </select>
+              </label>
+              <label>Membership
+                <select id="member">
+                  <option>Normal</option><option>Gangsa</option><option>Gold</option><option selected>Platinum</option>
+                </select>
+              </label>
+              <label>Sort by
+                <select id="sorting">
+                  <option value="featured">Featured</option><option value="low">Lowest price</option><option value="high">Highest price</option>
+                </select>
+              </label>
+            </div>
+            <div class="metaBar">
+              <span id="shopStatus" role="status"></span>
+              <button id="clearShop">Reset filters</button>
+            </div>
+            <div id="books"></div>
+            <button id="moreBooks" class="outline">Show all books</button>
+            <div class="recent" id="recent" hidden>
+              <b>Recently viewed</b>
+              <div id="historyBooks"></div>
+            </div>
+            <div class="basketbar">
+              <span id="cartSummary" aria-live="polite"></span>
+              <button class="green" id="review" aria-haspopup="dialog">View cart →</button>
+            </div>
+          </div>
+          <details>
+            <summary>How does the storefront work?</summary>
+            <p>In the real store, I used Liquid and storefront promotion data to show membership badges. In this demo, JavaScript looks up a sample discount for each publisher and tier. Quick View keeps your search and scroll position. The cart calculates prices in sen, checks stock and never sends an order.</p>
+          </details>
+        </article>
+
+        <article id="delivery-demo">
+          <div class="casebar"><p class="label">Interactive demo · eBook delivery</p>
+            <button type="button" data-case="delivery" aria-haspopup="dialog">Read case study ↗</button>
+          </div>
+          <h3>Buy one book. Can you get two emails?</h3>
+          <p>Try the checkout, then scan the same order again. Download a real short story from the demo inbox.</p>
+          <div class="demo journey">
+            <div class="receipt">
+              <div class="bar"><b>Order #PB-1024</b><button id="resetOrder" type="button">↻ Reset</button></div>
+              <div class="purchase">
+                <div class="book" aria-hidden="true">Quiet<br>Orbit</div>
+                <div><strong>Quiet Orbit</strong><p>Digital edition · PDF</p><b>RM 12.00</b></div>
+              </div>
+              <button class="button primary" id="payOrder" type="button">Simulate payment →</button>
+              <button class="button" id="scanOrder" type="button">Scan unpaid order</button>
+              <small>Local simulation. No charge or outgoing email.</small>
+              <output id="deliveryStatus" aria-live="polite" aria-atomic="true">Awaiting payment. Delivery is on hold.</output>
+              <a href="#inbox" id="jumpInbox" hidden>Open demo inbox ↓</a>
+              <ol class="steps" aria-label="Order progress">
+                <li id="stepPay">Payment</li>
+                <li id="stepFile">PDF match</li>
+                <li id="stepMail">Delivery</li>
+              </ol>
+            </div>
+            <div class="inbox" id="inbox" tabindex="-1">
+              <div class="bar"><b>Demo inbox</b><span id="mailCount">0 messages</span></div>
+              <div id="emptyMail">
+                <img width="1000" height="500" src="assets/mail.webp" alt="">
+                <strong id="inboxHint">Your book will arrive here.</strong>
+                <p>reader@example.com</p>
+              </div>
+              <div id="message" hidden>
+                <div class="sender"><span aria-hidden="true">PB</span><div><b>PixelBook</b><br>To reader@example.com</div></div>
+                <h4>Your eBook is ready!</h4>
+                <p>Hi Reader,</p>
+                <p>Thanks for your order #PB-1024. Your copy of <em>Quiet Orbit</em> is attached. Use this password to open it.</p>
+                <div class="key">PDF password <code>ORBIT22</code></div>
+                <a id="samplePDF" class="attachment" href="assets/Quiet-Orbit.pdf" download="Quiet-Orbit.pdf">
+                  <span>PDF</span><span>Quiet-Orbit.pdf<br><small>Download · 3 pages</small></span><b aria-hidden="true">↓</b>
+                </a>
+              </div>
+            </div>
+          </div>
+          <details>
+            <summary>How does it prevent a second email?</summary>
+            <p>In the internship project, Google Apps Script checks payment, looks up the file by SKU in Google Drive and checks a delivery log. This demo keeps a local record for the order and SKU. Once it exists, another scan skips that item. Reset starts a fresh test.</p>
+          </details>
+        </article>
+
+        <article id="rights-demo">
+          <div class="casebar">
+            <p class="label">Document review · Interactive demo</p>
+            <button type="button" data-case="rights" aria-haspopup="dialog">Read case study ↗</button>
+          </div>
+          <h3>Can we give this eBook away?</h3>
+          <p>A book can carry a resale permission and a giveaway restriction at the same time. Choose a use and check the exact wording in four fictional files.</p>
+          <div class="demo auditBox">
+            <div class="auditTools">
+              <label>What do you want to do?
+                <select id="auditUse">
+                  <option value="give">Give away a free copy</option>
+                  <option value="sell">Sell a copy</option>
+                  <option value="bonus">Bundle as a paid product bonus</option>
+                  <option value="mrr">Pass on resale rights (MRR)</option>
+                  <option value="plr">Pass on private label rights (PLR)</option>
+                </select>
+              </label>
+              <button class="button primary" id="runAudit">Scan 4 samples ↓</button>
+            </div>
+            <output id="auditStatus" role="status" aria-live="polite"></output>
+            <div class="auditSplit">
+              <div id="auditList" role="group" aria-label="Choose a sample to inspect"></div>
+              <section class="evidence" aria-label="Sample document">
+                <div class="paperTop"><b id="auditFile"></b><span>Sample</span></div>
+                <h4 id="auditVerdict"></h4>
+                <p id="auditWhy"></p>
+                <div id="auditText"></div>
+              </section>
+            </div>
+            <div class="auditFoot">
+              <small>Local simulation · Fictional terms · No uploads</small>
+              <a class="button" id="saveAudit" download="PixelBook-license-demo.txt" hidden>Download report ↓</a>
+            </div>
+          </div>
+          <details>
+            <summary>What does the scan check?</summary>
+            <p>This portfolio version reads prepared text with explicit YES or NO tags. It highlights the lines for the selected use and flags missing, contradictory or locked material for a person to review. The demo does not read actual PDFs or decide whether a license is valid.</p>
+          </details>
+        </article>
+
+        <article id="finder">
+          <p class="label">Personal project · Rule-based JavaScript</p>
+          <h3>Find your next read</h3>
+          <p>Pick a genre, set your budget and choose a mood. Your recommendation updates instantly.</p>
+          <div class="demo">
+            <div class="choices">
+              <label>Genre
+                <select id="genre">
+                  <option>Science fiction</option><option>Mystery</option><option>Fantasy</option>
+                </select>
+              </label>
+              <label>Budget (RM)
+                <input id="budget" type="number" min="0" step="0.01" value="35" required>
+              </label>
+              <label>Mood
+                <select id="mood">
+                  <option>Mysterious</option><option>Cosy</option><option>Adventurous</option>
+                </select>
+              </label>
+            </div>
+            <output id="pick" for="genre budget mood" aria-live="polite" aria-atomic="true"></output>
+            <button id="viewPick" class="button" aria-haspopup="dialog">Quick View</button>
+            <small>Budget uses list prices. Open Quick View to check your member price.</small>
+          </div>
+          <details>
+            <summary>How it works</summary>
+            <p>I filter by genre and budget, then look for the chosen mood. If that book costs too much, I suggest the cheapest title in the genre and explain the trade-off.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dialog boleh ditutup dengan butang atau kekunci Esc. -->
+    <dialog class="store" id="bookDialog" aria-labelledby="book-title">
+      <div class="modalTop"><b>Quick View</b><button class="exit" id="closeBook" aria-label="Close preview">×</button></div>
+      <div class="bookInfo">
+        <div id="jacket" class="cover" aria-hidden="true"></div>
+        <div>
+          <p class="byline" id="book-genre"></p>
+          <h3 id="book-title"></h3>
+          <p id="writer"></p>
+          <div id="book-price" class="money"></div>
+          <p id="offer"></p>
+        </div>
+      </div>
+      <p id="plot"></p>
+      <div id="availability" role="status"></div>
+      <div class="addBar">
+        <div class="stepper">
+          <button id="fewer" aria-label="Decrease quantity">−</button>
+          <b id="qty">1</b>
+          <button id="extra" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="green" id="addBook">Add to cart</button>
+      </div>
+      <button class="outline" id="goToCart">View cart</button>
+    </dialog>
+    <dialog class="store" id="cartDialog" aria-labelledby="cartTitle">
+      <div class="modalTop"><b id="cartTitle">Your cart</b><button class="exit" id="closeCart" aria-label="Close cart">×</button></div>
+      <div id="bag">
+        <label class="tierLine">Compare membership
+          <select id="cartTier"><option>Normal</option><option>Gangsa</option><option>Gold</option><option>Platinum</option></select>
+        </label>
+        <div id="cartRows"></div>
+        <div id="totals" aria-live="polite"></div>
+        <button class="green" id="checkout">Simulate checkout →</button>
+        <p class="fine">Demo only · No payment, shipping or real order</p>
+      </div>
+      <div id="confirmation" hidden>
+        <p class="byline">DEMO RECEIPT</p>
+        <h3>Thanks for reading!</h3>
+        <div id="receiptLines"></div>
+        <p class="fine">No money was charged. No order was sent to the store.</p>
+        <a class="green" id="goSample" href="#delivery-demo">Try eBook delivery ↓</a>
+      </div>
+      <button class="outline" id="continueShop">Continue browsing</button>
+    </dialog>
+
+    <section id="about" tabindex="-1" class="wrap section">
+      <div>
+        <h2>About me<span>.</span></h2>
+        <p>I'm Iman, a computer science student in Selangor. I like finding the small details that make a tool easier to use, like keeping a preview button in the same place even when a book title takes three lines.</p>
+        <p>I work with HTML, CSS, JavaScript, Liquid and Google Apps Script. My next goal is to study artificial intelligence.</p>
+        <button class="button" id="print" hidden>Print profile / Save PDF</button>
+      </div>
+
+      <!-- Susunan perjalanan belajar. Tiada tarikh rekaan. -->
+      <ol class="timeline" aria-label="Education and experience">
+        <li>
+          <strong>Diploma in Computer Science</strong>
+          UiTM · In progress
+        </li>
+        <li>
+          <strong>IT internship</strong>
+          Tomodachi Sdn Bhd · Web development and automation
+        </li>
+        <li>
+          <strong>Artificial intelligence</strong>
+          Next goal · Pursue a degree in AI
+        </li>
+      </ol>
+    </section>
+
+    <footer id="contact" class="wrap section" tabindex="-1">
+      <div class="hello">
+        <div>
+          <p class="label">Contact</p>
+          <h2>Let’s talk<span>.</span></h2>
+          <a class="email" id="emailLink" href="mailto:manfahmi22@gmail.com">manfahmi22@gmail.com</a>
+          <button id="copyMail" hidden>Copy email</button>
+          <span role="status" id="copyStatus"></span>
+        </div>
+        <div class="socials">
+          <a href="https://www.tiktok.com/@ye3ha" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2h4q.5 4.5 5 5v4q-3 0-5-1.7V16a7 7 0 1 1-8-6.93v4.12A3 3 0 1 0 13 16Z" fill="currentColor"/></svg>
+            <b>TikTok</b><span>@ye3ha</span>↗
+          </a>
+          <a href="https://www.instagram.com/imanpami._/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".6"/></svg>
+            <b>Instagram</b><span>@imanpami._</span>↗
+          </a>
+          <a href="https://github.com/manfahmi22" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg>
+            <b>GitHub</b><span>@manfahmi22</span>↗
+          </a>
+        </div>
+      </div>
+      <small>© Iman Fahmi · Selangor, Malaysia</small>
+      <a class="back" href="#top">Back to top ↑</a>
+    </footer>
+  </main>
+</body>
+</html>

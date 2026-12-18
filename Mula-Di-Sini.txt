@@ -1,0 +1,120 @@
+PixelBook V6.2  /  Iman Fahmi
+==============================
+
+Kod sumber yang perlu disunting
+   Buka folder v6 di VS Code. Cari teks atau nama fungsi dengan Ctrl+F
+   pada Windows atau Command+F pada Mac. Fail HTML tunggal di luar folder
+   itu ialah pratonton yang dijana semula oleh build_preview.py.
+
+   index.html     Kandungan halaman, pautan, maklumat peribadi dan projek kampus
+   data.js        Buku demo, kadar diskaun, kajian kes dan contoh lesen
+   script.js      Logik demo, troli, penghantaran dan semakan lesen
+   portfolio.js   Menu, jam, tema, galeri, kad profil dan animasi
+   style.css      Warna tema, susun atur asas dan dialog
+   demos.css      Paparan kedai, e-mel dan semakan lesen
+   portfolio.css  Paparan KLCC, projek, profil, kemahiran dan animasi
+   assets/        Gambar, CV dan PDF contoh
+
+Contoh latihan
+   Untuk tukar ayat pengenalan, cari class="bio" dalam index.html.
+   Untuk tukar harga buku, cari Quiet Orbit dalam data.js dan edit price.
+   Untuk tukar warna butang utama, cari --peach dalam style.css.
+   Buka v6/index.html dan tekan Refresh untuk lihat perubahan.
+   Kekalkan urutan pautan CSS dan JavaScript dalam bahagian head.
+   data.js membekalkan rekod yang digunakan oleh script.js.
+
+Ciri portfolio
+   Pilih Campus projects untuk lihat empat projek akademik. Ilustrasi menerangkan
+   konsep. Ia dilukis dengan SVG tanpa menggunakan tangkap layar sistem sebenar.
+   Di About, klik kad untuk melihat bahasa dan kemahiran. Butang Download résumé
+   memberi salinan CV satu halaman tanpa nombor telefon dan tarikh memohon latihan.
+   Semak butiran dan potret sebelum menerbitkan portfolio.
+
+Belajar cara animasi berfungsi
+   1. Dalam portfolio.css, cari @keyframes rollLine. Tiga frasa bertukar setiap
+      empat saat. Untuk lima saat, tukar 12s kepada 15s serta -8s dan -4s
+      kepada -10s dan -5s. Semua frasa berada dalam petak grid yang sama
+      supaya teks bertukar tanpa menolak butang ke bawah.
+   2. Dalam portfolio.js, IntersectionObserver mengesan bahagian yang masuk
+      skrin dan menambah kelas enter sekali. CSS mengubah transform dan
+      opacity untuk menggerakkan teks tanpa mengubah saiz ruang asal.
+   3. Pada kad profil, aria-pressed menentukan muka yang dipaparkan. CSS
+      perspective memberi kedalaman kepada rotateY. Gerakan kecil ikut tetikus
+      hanya dikira sewaktu pointermove, maksimum sekali setiap bingkai.
+   4. Uji butang jeda di bawah KLCC atau tetapan Reduce Motion pada peranti.
+      Tiada pustaka animasi, video latar atau font luar yang perlu dimuat turun.
+
+Cara semak dan pasang
+1. Extract All dahulu. Buka v6/index.html dalam Chrome atau Edge.
+   Cuba Night dan butang jeda pada bahagian KLCC. Tukar galeri ke senarai
+   di sebelah Selected projects. Klik All projects untuk kembali dari demo.
+   Pautan Contact mengandungi maklumat yang akan dilihat di laman awam.
+   Klik kad Mobile Book Cafe. Klik Read case study untuk baca tentang kerja sebenar.
+   Semua judul, penulis, penerbit, stok dan promosi dalam demo adalah rekaan.
+
+2. Cuba Quiet Orbit dan The Missing Recipe.
+   Pilih Quick View, tambah satu naskhah setiap buku dan buka View cart.
+   Tukar tahap ahli dalam troli. Untuk dua buku ini jumlah sepatutnya
+   Normal RM54.00, Gangsa RM47.50, Gold RM42.10, Platinum RM31.30.
+   Klik Simulate checkout untuk lihat resit. Tiada pesanan sebenar dibuat.
+   Untuk menguji stok, pilih Show all 9 books dan buka The Last Ferry.
+
+3. Dari resit pilih Try eBook delivery. Demo eBook berasingan daripada troli.
+   Pilih Simulate payment, muat turun PDF dari inbox demo dan guna kata laluan
+   yang disertakan. Scan same order again menguji fungsi sekat pendua.
+
+4. Buka Semak-V6.html untuk semakan lapan lebar skrin.
+   Semakan ini ialah salinan kod ketika V6.2 dibungkus. Jika anda mengubah kod
+   kemudian, uji versi terkini terus melalui v6/index.html.
+
+5. Untuk Git, guna terminal VS Code dalam repo manfahmi22.github.io yang sedia ada.
+   Semak git status -sb dahulu. Semak branch yang sedang digunakan dan pastikan tiada
+   perubahan yang belum disimpan. Jika ada perubahan lain, semak diff dahulu.
+   Untuk guna V6.2, salin isi folder v6 sahaja ke root repo. Gabungkan assets.
+   Kekalkan README.md dan folder .git. Jangan salin folder v6 sebagai subfolder.
+   Semak git diff dan git status. Tiada keperluan salin fail semakan ke repo.
+   Tiada auto-push, merge atau deployment.
+
+Fungsi dalam script.js
+   cost()      — kira harga dalam sen sebelum darab dengan kuantiti
+   setCopies() — semak stok supaya kuantiti tidak melebihi had
+   switchTier() — kemas kini harga pada katalog dan troli serentak
+
+Semakan lesen eBook
+   Buka kad eBook License Checker. Pilih Give away a free copy dan tekan
+   Scan 4 samples. Klik Quiet Orbit dan tukar kepada Sell a copy untuk
+   bandingkan dua klausa. Pilih The Missing Recipe dalam mod giveaway
+   untuk semak konflik. Cloud Sailors mensimulasikan PDF berkunci.
+   Download report menyimpan keputusan dalam TXT. Semua data adalah
+   rekaan dan diproses secara setempat. Ini demonstrasi aliran kerja,
+   tiada fail sebenar syarikat dimasukkan atau diproses.
+   Cari matchTerms dalam script.js dan bahagian 7 dalam demos.css.
+
+Ujian prestasi V6.2
+   Untuk buka terus dan lihat rupa laman, guna fail HTML pratonton.
+   Untuk audit Lighthouse, guna folder v6 yang sudah diekstrak.
+   1. Buka folder v6 di VS Code. Jika ada sambungan Live Server,
+      klik kanan index.html dan pilih Open with Live Server.
+      Jika ada Python 3, pilihan lain dari terminal dalam folder v6 ialah
+      Mac       python3 -m http.server 8000 --bind 127.0.0.1
+      Windows   py -m http.server 8000 --bind 127.0.0.1
+      Untuk pilihan Python, buka http://127.0.0.1:8000/ di Chrome.
+      Tekan Ctrl+C di terminal untuk hentikan pelayan selepas ujian.
+   2. Semak alamat bermula dengan http:// atau https://. Buka halaman utama
+      tanpa #work. Guna Chrome DevTools > Lighthouse > Navigation > Mobile.
+      Pilih Performance dan klik Analyze page load. Ulang dengan Desktop.
+   3. Uji 3 kali bagi setiap mod dan ambil bacaan tengah. Bila versi ini
+      sudah diterbitkan, uji semula URL sebenar untuk mengambil kira rangkaian.
+   V6.2 menggunakan satu ilustrasi bandar untuk setiap tema. Fail HTML
+   pratonton tunggal menyimpan kedua-duanya supaya boleh dibuka tanpa Internet.
+
+Python dalam projek ini
+   build_preview.py menggabungkan HTML, CSS, JavaScript, gambar dan PDF
+   dalam satu fail HTML untuk pratonton luar talian. Ia menggunakan modul
+   standard Python 3. Tiada pakej tambahan diperlukan.
+   Selepas Extract All, buka terminal dalam folder yang mengandungi
+   build_preview.py dan folder v6. Untuk menjana pratonton, jalankan
+   Windows   py build_preview.py
+   Mac       python3 build_preview.py
+   Jika fail pratonton sudah ada, tambah --replace untuk menjananya semula.
+   Skrip ini pilihan sahaja. Laman GitHub Pages hanya perlukan isi folder v6.
